@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[ACCESS_GRANTED] // Workshop CyberConnect</title>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --panel-bg: #0d0d0d;
+            --primary-neon: #39ff14; /* Verde Terminal */
+            --accent-neon: #ffc107;  /* Amarelo Solar Juv Rio */
+            --text-color: #ffffff;
+            --border-color: #222222;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Poppins:wght@700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Fira Code', monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Linhas de scan do monitor CRT antigo */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 99999;
+            opacity: 0.4;
+            pointer-events: none;
+            background-size: 100% 4px, 6px 100%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin-top: 40px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px dashed var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        .system-status {
+            font-size: 0.8rem;
+            color: var(--primary-neon);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--accent-neon);
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: #aaa;
+            line-height: 1.5;
+        }
+
+        /* Container do Vídeo Chamando */
+        .video-section {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 40px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .video-section::before {
+            content: "[VIDEO_FEED: ACTIVE]";
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background: var(--bg-color);
+            padding: 0 8px;
+            font-size: 0.75rem;
+            color: var(--accent-neon);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* Proporção 16:9 */
+            height: 0;
+            overflow: hidden;
+            border: 1px solid #1a1a1a;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Formulário Cyberpunk */
+        form {
+            background: var(--panel-bg);
+            border: 1px solid var(--primary-neon);
+            padding: 30px;
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.1);
+        }
+
+        form::before {
+            content: "[REGISTRATION_PROTOCOL]";
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: var(--bg-color);
+            padding: 0 8px;
+            font-size: 0.8rem;
+            color: var(--primary-neon);
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--accent-neon);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            background: #151515;
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            color: #fff;
+            font-family: 'Fira Code', monospace;
+            font-size: 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="tel"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary-neon);
+            box-shadow: 0 0 8px rgba(57, 255, 20, 0.3);
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg fill='white' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+        }
+
+        button {
+            width: 100%;
+            background: var(--primary-neon);
+            color: #000;
+            border: none;
+            padding: 15px;
+            font-family: 'Fira Code', monospace;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #fff;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.75rem;
+            color: #555;
+            padding-bottom: 40px;
+        }
+
+        /* Estado de Sucesso */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-message h2 {
+            color: var(--primary-neon);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="system-status">// SYSTEM: ONLINE // NET_MODE: IPv6_ENABLED</div>
+            <h1>Workshop CyberConnect</h1>
+            <p class="subtitle">Você burlou o sistema legado. Use o reprodutor abaixo para decodificar a mensagem do instrutor e garanta suas credenciais para o evento presencial no Espaço Estácio.</p>
+        </header>
+
+        <!-- Seção de Vídeo -->
+        <section class="video-section">
+            <div class="video-container">
+                <!-- Substitua o ID do vídeo do YouTube abaixo quando gravar sua chamada -->
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <!-- Seção de Formulário -->
+        <section class="form-section">
+            <form id="cyberForm">
+                <div class="form-group">
+                    <label for="name">[01] IDENTIFICAÇÃO // NOME COMPLETO:</label>
+                    <input type="text" id="name" required placeholder="Digite seu nome original...">
+                </div>
+
+                <div class="form-group">
+                    <label for="whatsapp">[02] CANAL DE COMUNICAÇÃO // WHATSAPP:</label>
+                    <input type="tel" id="whatsapp" required placeholder="(21) 99999-9999">
+                </div>
+
+                <div class="form-group">
+                    <label for="origin">[03] NÓ DE ORIGEM // SEU ESPAÇO DA JUVENTUDE:</label>
+                    <select id="origin" required>
+                        <option value="" disabled selected>Selecione sua base atual...</option>
+                        <option value="estacio">Estácio</option>
+                        <option value="cdd">Cidade de Deus</option>
+                        <option value="madureira">Madureira</option>
+                        <option value="vigario">Vigário Geral</option>
+                        <option value="vargem">Vargem Pequena</option>
+                        <option value="jacarezinho">Jacarezinho</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="interest">[04] DIRETRIZ DE FOCO // MAIOR INTERESSE:</label>
+                    <select id="interest" required>
+                        <option value="" disabled selected>O que você quer destravar?</option>
+                        <option value="robotics">Robótica & Automação</option>
+                        <option value="english">Tech English (Inglês de Mercado)</option>
+                        <option value="both">Ambos (Code + English)</option>
+                    </select>
+                </div>
+
+                <button type="submit">[ INICIAR_UPGRADE ]</button>
+            </form>
+
+            <!-- Mensagem de Sucesso (Oculta por padrão) -->
+            <div class="success-message" id="successScreen">
+                <h2>[INSCRICAO_CONCLUIDA_COM_SUCESSO]</h2>
+                <p class="subtitle">Suas credenciais foram injetadas no banco de dados da colônia do futuro. Aguarde instruções via WhatsApp para as diretrizes das Missões Pré-Aula. Prepare-se para falar a língua das máquinas.</p>
+            </div>
+        </section>
+
+        <footer>
+            JUV RIO // SECRETARIA ESPECIAL DA JUVENTUDE DO RIO DE JANEIRO<br>
+            [PROJECT: REDES + ROBÓTICA INTERDISCIPLINAR] - 2026
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('cyberForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Aqui você pode integrar com o backend ou apenas simular a animação de envio
+            this.style.display = 'none';
+            document.getElementById('successScreen').style.display = 'block';
+            
+            // Rola a página suavemente para o topo da mensagem
+            window.scrollTo({ top: document.querySelector('header').offsetTop, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
